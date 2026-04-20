@@ -1,0 +1,29 @@
+# Set OTEL_FILE_LOG_PATH when starting the collector (Docker Compose sets it).
+# Example (host): export OTEL_FILE_LOG_PATH="$PWD/otel-logs/collector-logs.json"
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch:
+    timeout: 1s
+
+exporters:
+  file:
+    path: ${env:OTEL_FILE_LOG_PATH}
+    format: json
+    append: true
+  debug:
+    verbosity: basic
+
+service:
+  pipelines:
+    logs:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [file, debug]
