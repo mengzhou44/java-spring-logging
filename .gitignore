@@ -38,3 +38,9 @@ application-local.properties
 
 # OpenTelemetry collector output (generated)
 otel-logs/
+
+# Local secrets for Docker Compose
+.env.local
+.env
+.env.*
+!.env.local.example

@@ -12,10 +12,10 @@
     </parent>
 
     <groupId>com.example</groupId>
-    <artifactId>java-spring-logs</artifactId>
+    <artifactId>java-spring-logging</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>java-spring-logs</name>
-    <description>Spring Web + Actuator with OTLP logs to OpenTelemetry Collector</description>
+    <name>java-spring-logging</name>
+    <description>Spring Web + Actuator logging demo with OpenTelemetry Collector</description>
 
     <properties>
         <java.version>17</java.version>

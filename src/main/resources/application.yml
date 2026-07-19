@@ -1,6 +1,6 @@
 spring:
   application:
-    name: java-spring-logs
+    name: java-spring-logging
 
 server:
   port: 8080
